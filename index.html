@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>센터·총괄 퇴직연금(DC) 운용현황</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Roboto+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-900:#0E2A47;
+    --navy-800:#15355C;
+    --navy-700:#1E4470;
+    --navy-600:#2C5C8C;
+    --navy-500:#3E76A8;
+    --gold:#C9A24B;
+    --crimson:#B23A2E;
+    --bg:#F3F5F8;
+    --card:#FFFFFF;
+    --line:#E3E7ED;
+    --ink:#1C2733;
+    --ink-soft:#5B6B7C;
+    --tint:#EFF3F8;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:'Noto Sans KR', sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:1040px;margin:0 auto;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:4px solid var(--navy-800);
+    border-radius:14px;
+    padding:26px 30px 34px;
+    box-shadow:0 1px 4px rgba(20,40,65,0.05);
+  }
+
+  /* ===== HEADER (no box, just divider) ===== */
+  .header{
+    padding-bottom:14px;
+    margin-bottom:14px;
+    border-bottom:1px solid var(--line);
+  }
+  h1.title{
+    font-size:26px;font-weight:700;letter-spacing:-0.01em;margin:0;color:var(--navy-900);
+  }
+  .title small{display:block;font-size:13px;font-weight:400;color:var(--ink-soft);margin-top:4px;letter-spacing:0;}
+
+  /* ===== KPI STRIP (no box, divided row) ===== */
+  .kpi-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    margin:0 0 12px;
+    padding-bottom:8px;
+    border-bottom:1px solid var(--line);
+  }
+  .kpi{
+    padding:0 16px;
+    border-left:1px solid var(--line);
+  }
+  .kpi:first-child{border-left:none;padding-left:0;}
+  .kpi .num{
+    font-family:'Roboto Mono', monospace;
+    font-size:19px;font-weight:500;color:var(--navy-900);
+    letter-spacing:-0.02em;
+  }
+  .kpi .num span{font-size:11px;color:var(--crimson);font-weight:500;margin-left:2px;}
+  .kpi .label{font-size:11px;color:var(--ink-soft);margin-top:2px;line-height:1.25;}
+
+  /* ===== SECTIONS ===== */
+  section{margin-bottom:20px;}
+  .sec-head{
+    display:flex;align-items:baseline;gap:12px;
+    margin-bottom:8px;
+    padding-bottom:6px;
+    border-bottom:2px solid var(--navy-900);
+  }
+  .sec-num{
+    font-family:'Roboto Mono', monospace;
+    font-size:12px;color:var(--gold);background:var(--navy-900);
+    padding:2px 7px;border-radius:5px;font-weight:500;
+  }
+  .sec-title{font-size:19px;font-weight:700;color:var(--navy-900);letter-spacing:-0.01em;}
+  .sec-desc{font-size:13px;color:var(--ink-soft);margin-top:-4px;}
+
+  .card{
+    padding:0;
+    margin-bottom:16px;
+  }
+  .lede{
+    font-size:14px;
+    color:var(--ink);
+    background:var(--tint);
+    border-left:3px solid var(--navy-700);
+    padding:8px 12px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:10px;
+    line-height:1.45;
+  }
+  .lede-box{
+    background:var(--tint);
+    border-left:3px solid var(--navy-700);
+    padding:8px 12px;
+    border-radius:0 6px 6px 0;
+    margin-bottom:10px;
+  }
+  .lede-box ul{margin:0;padding:0;list-style:none;}
+  .lede-box li{
+    position:relative;padding-left:14px;font-size:14px;color:var(--ink);line-height:1.45;margin-bottom:4px;
+  }
+  .lede-box li:last-child{margin-bottom:0;}
+  .lede-box li::before{
+    content:"";position:absolute;left:1px;top:7px;width:5px;height:5px;background:var(--navy-700);border-radius:50%;
+  }
+  .note-list{margin:0;padding:0;list-style:none;}
+  .note-list li{
+    position:relative;padding-left:18px;margin-bottom:5px;font-size:14px;color:var(--ink);line-height:1.45;
+  }
+  .note-list li::before{
+    content:"";position:absolute;left:2px;top:7px;width:6px;height:6px;background:var(--crimson);border-radius:1px;
+  }
+
+  /* ===== TABLE ===== */
+  table{width:100%;border-collapse:collapse;font-size:14px;}
+  thead th{
+    background:var(--navy-900);color:#fff;font-weight:500;
+    padding:5px 8px;text-align:center;font-size:13px;
+  }
+  tbody td{
+    padding:4px 8px;text-align:center;border-bottom:1px solid var(--line);color:var(--ink);
+  }
+  thead th:first-child{width:14%;}
+  tbody td:first-child{text-align:center;font-weight:500;color:var(--navy-800);background:var(--tint);width:14%;word-break:keep-all;}
+  tbody tr:last-child td{font-weight:700;background:#FBF6EA;color:var(--navy-900);}
+  .footnote{font-size:12px;color:var(--ink-soft);margin:2px 0 0 0;}
+
+  /* type classification table */
+  .type-table tbody td:nth-child(1){
+    font-weight:700;
+  }
+  .type-table tbody tr:nth-child(1) td:first-child{color:#9C5B2E;}
+  .type-table tbody tr:nth-child(2) td:first-child{color:#3D6B8C;}
+  .type-table tbody tr:nth-child(3) td:first-child{color:var(--crimson);}
+  .type-table tbody tr:last-child td{background:transparent;font-weight:400;}
+  .type-table td:nth-child(3){font-family:'Roboto Mono',monospace;font-weight:500;white-space:nowrap;}
+
+  /* ===== CHART GRID ===== */
+  .chart-grid{
+    display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:2px;
+  }
+  .chart-box{
+    border-radius:8px;
+    padding:10px 12px 8px;
+    background:transparent;
+    display:flex;flex-direction:column;
+  }
+  .chart-box img{width:100%;display:block;border-radius:4px;}
+  .chart-cap{font-size:12px;color:var(--ink-soft);margin-top:auto;padding-top:5px;text-align:center;font-weight:500;}
+  .chart-cap b{color:var(--navy-800);}
+
+  /* ===== NATIVE HBAR CHART (pill style) ===== */
+  .hbar-chart{padding:2px 1px 0;}
+  .hbar-row{display:grid;grid-template-columns:98px 1fr 44px;align-items:center;gap:7px;margin-bottom:6px;}
+  .hbar-row:last-child{margin-bottom:0;}
+  .hbar-label{font-size:12px;color:var(--ink-soft);font-weight:500;white-space:nowrap;overflow:hidden;display:grid;grid-template-columns:8px 1fr;align-items:center;gap:4px;}
+  .hbar-label .dot{width:6px;height:6px;border-radius:50%;background:var(--navy-500);flex-shrink:0;justify-self:center;}
+  .hbar-label .ltxt{text-align:left;overflow:hidden;text-overflow:ellipsis;}
+  .hbar-track{position:relative;height:9px;background:#E7ECF2;border-radius:5px;box-shadow:inset 0 1px 2px rgba(20,40,65,0.07);overflow:visible;}
+  .hbar-fill{
+    position:absolute;left:0;top:0;height:100%;border-radius:5px;
+    background:linear-gradient(90deg,var(--navy-600),var(--navy-700));
+    box-shadow:0 1px 4px -1px rgba(30,68,112,0.45);
+    display:flex;align-items:center;justify-content:flex-end;
+    padding-right:6px;
+    min-width:14px;
+  }
+  .hbar-fill .inval{font-family:'Roboto Mono',monospace;font-size:11px;color:#fff;font-weight:600;white-space:nowrap;}
+  .hbar-row.top .hbar-label{color:var(--navy-900);font-weight:700;}
+  .hbar-row.top .hbar-label .dot{background:var(--gold);}
+  .hbar-row.top .hbar-fill{background:linear-gradient(90deg,var(--crimson),#D9893F,var(--gold));box-shadow:0 3px 10px -1px rgba(178,58,46,0.4);}
+  .hbar-val{font-family:'Roboto Mono',monospace;font-size:12px;color:var(--ink-soft);font-weight:500;}
+  .hbar-row.top .hbar-val{color:var(--crimson);font-weight:700;}
+
+  /* ===== GROUPED BAR CHART (근속연수별 활용유형) ===== */
+  .gbar-chart{padding:4px 4px 0;}
+  .gbar-legend{display:flex;gap:14px;justify-content:center;margin-bottom:8px;font-size:11px;color:var(--ink-soft);}
+  .gbar-legend span{display:inline-flex;align-items:center;gap:8px;}
+  .gbar-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;}
+  .gbar-plot{
+    position:relative;
+    background-image:repeating-linear-gradient(
+      to top,
+      var(--line) 0,
+      var(--line) 1px,
+      transparent 1px,
+      transparent 25%
+    );
+    padding-top:2px;
+  }
+  .gbar-groups{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;}
+  .gbar-group{display:flex;flex-direction:column;align-items:center;gap:5px;}
+  .gbar-bars{display:flex;align-items:flex-end;gap:5px;height:58px;}
+  .gbar-bars .bar{width:10px;border-radius:3px 3px 0 0;position:relative;display:flex;align-items:flex-start;justify-content:center;box-shadow:0 2px 5px -1px rgba(20,40,65,0.18);}
+  .gbar-bars .bar .v{position:absolute;top:-15px;font-size:11px;font-weight:600;font-family:'Roboto Mono',monospace;color:var(--ink-soft);white-space:nowrap;}
+  .gbar-bars .bar.b1{background:linear-gradient(180deg,#E1E8F0,#C9D4E1);}
+  .gbar-bars .bar.b2{background:linear-gradient(180deg,#DBB868,var(--gold));}
+  .gbar-bars .bar.b3{background:linear-gradient(180deg,var(--navy-700),var(--navy-900));}
+  .gbar-bars .bar.b3 .v{color:var(--navy-900);font-weight:700;}
+  .gbar-group .gname{font-size:12px;color:var(--navy-800);font-weight:600;margin-top:2px;}
+
+  .sub-head{
+    font-size:15px;font-weight:700;color:var(--navy-800);margin:0 0 7px;
+    display:flex;align-items:center;gap:7px;
+  }
+  .sub-head::before{content:"";width:4px;height:14px;background:var(--gold);border-radius:2px;}
+
+  /* ===== DONUT CHART ===== */
+  .donut-chart{display:flex;align-items:center;justify-content:center;gap:24px;padding:10px 0 4px;}
+  .donut{width:108px;height:108px;border-radius:50%;position:relative;flex-shrink:0;}
+  .donut-hole{position:absolute;inset:17px;background:var(--tint);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+  .donut-pct{font-family:'Roboto Mono',monospace;font-size:19px;font-weight:700;color:var(--navy-900);line-height:1;}
+  .donut-sub{font-size:10px;color:var(--ink-soft);margin-top:2px;}
+  .donut-legend{display:flex;flex-direction:column;gap:10px;font-size:12.5px;color:var(--ink);}
+  .donut-legend .litem{display:flex;align-items:center;gap:7px;}
+  .donut-legend i{width:9px;height:9px;border-radius:2px;display:inline-block;flex-shrink:0;}
+  .donut-legend b{font-family:'Roboto Mono',monospace;color:var(--navy-900);margin-left:2px;}
+
+  /* ===== FUNNEL ROW (면담대상자 흐름) ===== */
+  .funnel-row{display:flex;align-items:stretch;gap:0;margin-bottom:14px;background:var(--tint);border-radius:8px;padding:12px 10px;}
+  .fitem{flex:1;text-align:center;padding:0 6px;}
+  .fitem b{display:block;font-family:'Roboto Mono',monospace;font-size:19px;color:var(--navy-900);font-weight:700;}
+  .fitem span{display:block;font-size:10.5px;color:var(--ink-soft);margin-top:3px;line-height:1.3;}
+  .fitem.final b{color:var(--crimson);}
+  .farrow{display:flex;align-items:center;color:var(--ink-soft);font-size:14px;padding:0 2px;}
+
+  .divider-space{height:10px;}
+
+  /* highlight pull-quote stat */
+  .pull{
+    display:flex;gap:18px;align-items:center;
+    background:var(--navy-900);
+    border-radius:12px;
+    padding:12px 16px;
+    color:#fff;
+    margin:8px 0 6px;
+  }
+  .pull .big{
+    font-family:'Roboto Mono',monospace;
+    font-size:24px;font-weight:500;color:var(--gold);line-height:1;white-space:nowrap;
+  }
+  .pull .txt{font-size:13px;color:#CBD8E5;line-height:1.5;}
+  .pull .txt b{color:#fff;}
+
+  footer{
+    text-align:center;color:var(--ink-soft);font-size:11px;padding:14px 0 0;border-top:1px solid var(--line);margin-top:6px;
+  }
+
+  @media (max-width: 720px){
+    .kpi-strip{grid-template-columns:repeat(2,1fr);}
+    h1.title{font-size:26px;}
+    .wrap{padding:24px 20px 32px;}
+    table{font-size:12px;}
+    .pull{flex-direction:column;align-items:flex-start;}
+  }
+  @media (max-width: 560px){
+    .chart-grid{grid-template-columns:1fr;}
+  }
+  @media print{
+    body{background:#fff;}
+    .wrap{border:none;box-shadow:none;border-radius:0;border-top:none;}
+    .chart-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="header">
+    <h1 class="title">센터·총괄 퇴직연금(DC) 운용현황
+      <small>확정기여형(DC) 퇴직연금 가입자 면담 기반 운용현황 분석 리포트</small>
+    </h1>
+  </div>
+
+  <div class="kpi-strip">
+    <div class="kpi"><div class="num">80<span>/ 208명</span></div><div class="label">센터·총괄 전체 인원 중 DC 가입대상 인원</div></div>
+    <div class="kpi"><div class="num">26.4<span>%</span></div><div class="label">응답자 평균 수익률</div></div>
+    <div class="kpi"><div class="num">67.3<span>%</span></div><div class="label">퇴직연금 상품 직접 운용 비율</div></div>
+    <div class="kpi"><div class="num">51.9<span>%</span></div><div class="label">적극 활용형 비중 <span style="white-space:nowrap;">(27명)</span></div></div>
+  </div>
+
+  <!-- SECTION 1 : 가입현황 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <span class="sec-title">가족사별 가입 현황</span>
+    </div>
+    <div class="card">
+
+      <table>
+        <thead>
+          <tr><th>구분</th><th>한맥</th><th>삼안</th><th>PTC</th><th>바론</th><th>합계</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>확정기여형(DC)</td><td>31</td><td>6</td><td>5</td><td>23</td><td>65</td></tr>
+          <tr><td>확정급여형(DB)</td><td>-</td><td>128</td><td>-</td><td>-</td><td>128</td></tr>
+          <tr><td>미가입(가입예정)</td><td style="color:var(--crimson);font-weight:500;">3</td><td style="color:var(--crimson);font-weight:500;">1</td><td>-</td><td style="color:var(--crimson);font-weight:500;">11</td><td>15</td></tr>
+          <tr><td>계</td><td>34</td><td>135</td><td>5</td><td>34</td><td>208</td></tr>
+        </tbody>
+      </table>
+      <p class="footnote">※ 미가입(가입예정)은 한맥 3명, 삼안 1명, 바론 11명 — 총 15명</p>
+      <p class="footnote">※ DC 가입 인원 65명 중 사장단 3명(사장 2, 전무 1)을 제외한 최종 면담대상자는 62명이었고, 이 중 실제 면담을 진행한 인원은 51명</p>
+
+      <ul class="note-list" style="margin-top:8px;">
+        <li>센터·총괄 전체 208명 중 DC 대상 80명, 그 중 현재 가입된 인원은 65명이고 15명은 가입예정</li>
+        <li>한맥기술, PTC, 바론은 DC 가입이며, 삼안은 23년 이후 입사한 임원만 DC 가입이고 이외에는 개별 신청으로 DB에서 DC로 전환</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SECTION 2 : 운영현황 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <span class="sec-title">퇴직연금 운영현황</span>
+    </div>
+
+    <div class="card">
+      <div class="sub-head">2-1. 수익률 현황</div>
+      <div class="lede-box">
+        <ul>
+          <li>응답자 평균 수익률은 <b>26.4%</b>로 10~29% 구간(16명)에 가장 많이 분포하였으며, 고수익률은 140%, 100%, 90%로 3명 확인 (응답인원 40명)</li>
+          <li>근속연수와 수익률 간의 뚜렷한 비례 관계는 확인되지 않으나, 다만 <b>21년 이상 근속자 그룹의 평균 수익률(31.6%)</b>이 가장 높음</li>
+        </ul>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">90% 이상</span></div><div class="hbar-track"><div class="hbar-fill" style="width:18.75%"></div></div><div class="hbar-val">3명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">50~89%</span></div><div class="hbar-track"><div class="hbar-fill" style="width:12.5%"></div></div><div class="hbar-val">2명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">30~49%</span></div><div class="hbar-track"><div class="hbar-fill" style="width:62.5%"></div></div><div class="hbar-val">10명</div></div>
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">10~29%</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div><div class="hbar-val">16명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">10% 미만</span></div><div class="hbar-track"><div class="hbar-fill" style="width:56.25%"></div></div><div class="hbar-val">9명</div></div>
+          </div>
+          <div class="chart-cap"><b>수익률 구간별 분포</b> — 응답자 수 기준 (n=40)</div>
+        </div>
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">21년 이상</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div><div class="hbar-val">31.6%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">11~20년</span></div><div class="hbar-track"><div class="hbar-fill" style="width:96.2%"></div></div><div class="hbar-val">30.4%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">6~10년</span></div><div class="hbar-track"><div class="hbar-fill" style="width:53.2%"></div></div><div class="hbar-val">16.8%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">5년 이하</span></div><div class="hbar-track"><div class="hbar-fill" style="width:80.1%"></div></div><div class="hbar-val">25.3%</div></div>
+          </div>
+          <div class="chart-cap"><b>근속연수별 평균 수익률</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sub-head">2-2. 투자상품 운용 현황</div>
+      <div class="lede-box">
+        <ul>
+          <li>투자상품 운용 현황을 분석한 결과, 응답자의 <b>68.8%</b>가 ETF를 보유하고 있었으며, 정기예금(31.2%)이 뒤를 이었다. TDF(12.5%), 펀드(12.5%), 채권형(6.2%) 활용 비중은 상대적으로 낮게 나타났다. (복수응답 기준, n=32)</li>
+          <li>퇴직연금 운용방식을 조사한 결과, 응답자의 <b>68.6%(35명)</b>가 직접운용을 하고 있었으며, 27.5%(14명)는 디폴트옵션을 활용</li>
+        </ul>
+      </div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">ETF</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div><div class="hbar-val">22명 (68.8%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">정기예금</span></div><div class="hbar-track"><div class="hbar-fill" style="width:45.5%"></div></div><div class="hbar-val">10명 (31.2%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">TDF</span></div><div class="hbar-track"><div class="hbar-fill" style="width:18.2%"></div></div><div class="hbar-val">4명 (12.5%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">펀드</span></div><div class="hbar-track"><div class="hbar-fill" style="width:18.2%"></div></div><div class="hbar-val">4명 (12.5%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">채권형</span></div><div class="hbar-track"><div class="hbar-fill" style="width:9.1%"></div></div><div class="hbar-val">2명 (6.2%)</div></div>
+          </div>
+          <div class="chart-cap"><b>투자상품 보유 현황</b> — 복수응답 기준</div>
+        </div>
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">직접운용</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div><div class="hbar-val">35명 (68.6%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">디폴트</span></div><div class="hbar-track"><div class="hbar-fill" style="width:40.0%"></div></div><div class="hbar-val">14명 (27.5%)</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">모름</span></div><div class="hbar-track"><div class="hbar-fill" style="width:8.6%"></div></div><div class="hbar-val">3명 (5.9%)</div></div>
+          </div>
+          <div class="chart-cap"><b>운용방식 현황</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sub-head">2-3. 개인연금 납입 현황</div>
+      <p class="lede">연말정산 세액공제 제도에 대한 이해 여부와 관련 금융상품 가입 여부를 함께 확인</p>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="donut-chart">
+            <div class="donut" style="background:conic-gradient(var(--navy-800) 0deg 273.9deg, #DCE3EC 273.9deg 360deg);">
+              <div class="donut-hole">
+                <div class="donut-pct">76%</div>
+                <div class="donut-sub">인지</div>
+              </div>
+            </div>
+            <div class="donut-legend">
+              <div class="litem"><i style="background:var(--navy-800);"></i>알고 있음 <b>35명</b></div>
+              <div class="litem"><i style="background:#DCE3EC;"></i>모름 <b>11명</b></div>
+            </div>
+          </div>
+          <div class="chart-cap"><b>연말정산 세액공제 혜택 인지 여부</b></div>
+        </div>
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">수석</span></div><div class="hbar-track"><div class="hbar-fill" style="width:100%"></div></div><div class="hbar-val">8명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">선임</span></div><div class="hbar-track"><div class="hbar-fill" style="width:75%"></div></div><div class="hbar-val">6명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">연구</span></div><div class="hbar-track"><div class="hbar-fill" style="width:75%"></div></div><div class="hbar-val">6명</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">책임</span></div><div class="hbar-track"><div class="hbar-fill" style="width:50%"></div></div><div class="hbar-val">4명</div></div>
+          </div>
+          <div class="chart-cap"><b>세액공제 금융상품 가입 여부</b> (직급별, 명)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SECTION 3 : 활용수준 분석 -->
+  <section>
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <span class="sec-title">퇴직연금 활용 수준 분석</span>
+    </div>
+
+    <div class="card">
+      <div class="lede-box">
+        <ul>
+          <li>면담 결과를 바탕으로 51명의 퇴직연금 활용 수준을 「이해 필요형」, 「관심·성장형」, 「적극 활용형」으로 구분하여 분석</li>
+          <li>전체 면담 인원의 <b>51.9%(27명)</b>가 '적극 활용형'으로 분류되어 가장 높은 비중을 차지. 관심 성장형은 <b>28.8%(15명)</b>, '이해 필요형'은 <b>19.2%(10명)</b>로 나타나, 전반적으로 임직원들의 퇴직연금에 대한 이해와 활용 수준은 양호한 것으로 확인</li>
+        </ul>
+      </div>
+
+      <div class="divider-space"></div>
+
+      <div class="chart-grid">
+        <div class="chart-box">
+          <div class="gbar-chart">
+            <div class="gbar-legend">
+              <span><i style="background:#CBD5E0;"></i>이해 필요형</span>
+              <span><i style="background:var(--gold);"></i>관심 성장형</span>
+              <span><i style="background:var(--navy-900);"></i>적극 활용형</span>
+            </div>
+            <div class="gbar-plot">
+            <div class="gbar-groups">
+              <div class="gbar-group">
+                <div class="gbar-bars">
+                  <div class="bar b1" style="height:6.3%"><span class="v">1</span></div>
+                  <div class="bar b2" style="height:6.3%"><span class="v">1</span></div>
+                  <div class="bar b3" style="height:18.8%"><span class="v">3</span></div>
+                </div>
+                <div class="gname">21년 이상</div>
+              </div>
+              <div class="gbar-group">
+                <div class="gbar-bars">
+                  <div class="bar b1" style="height:2px"><span class="v">0</span></div>
+                  <div class="bar b2" style="height:18.8%"><span class="v">3</span></div>
+                  <div class="bar b3" style="height:37.5%"><span class="v">6</span></div>
+                </div>
+                <div class="gname">11~20년</div>
+              </div>
+              <div class="gbar-group">
+                <div class="gbar-bars">
+                  <div class="bar b1" style="height:12.5%"><span class="v">2</span></div>
+                  <div class="bar b2" style="height:18.8%"><span class="v">3</span></div>
+                  <div class="bar b3" style="height:12.5%"><span class="v">2</span></div>
+                </div>
+                <div class="gname">6~10년</div>
+              </div>
+              <div class="gbar-group">
+                <div class="gbar-bars">
+                  <div class="bar b1" style="height:43.8%"><span class="v">7</span></div>
+                  <div class="bar b2" style="height:50.0%"><span class="v">8</span></div>
+                  <div class="bar b3" style="height:100%"><span class="v">16</span></div>
+                </div>
+                <div class="gname">5년 이하</div>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="chart-cap"><b>근속연수별 활용 유형 분포</b> (명)</div>
+        </div>
+
+        <div class="chart-box">
+          <div class="hbar-chart">
+            <div class="hbar-row top"><div class="hbar-label"><span class="dot"></span><span class="ltxt">수석</span></div><div class="hbar-track"><div class="hbar-fill" style="width:67%"></div></div><div class="hbar-val">67%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">선임</span></div><div class="hbar-track"><div class="hbar-fill" style="width:56%"></div></div><div class="hbar-val">56%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">연구</span></div><div class="hbar-track"><div class="hbar-fill" style="width:36%"></div></div><div class="hbar-val">36%</div></div>
+            <div class="hbar-row"><div class="hbar-label"><span class="dot"></span><span class="ltxt">책임</span></div><div class="hbar-track"><div class="hbar-fill" style="width:29%"></div></div><div class="hbar-val">29%</div></div>
+          </div>
+          <div class="chart-cap"><b>직급별 적극활용형 비율</b> (%)</div>
+        </div>
+      </div>
+
+      <p style="font-size:13px;color:var(--ink-soft);margin-top:8px;line-height:1.5;">근속연수가 증가할수록 이해필요형 비중은 감소하고, 적극활용형 비중은 높아지는 경향. 직급별로는 <b style="color:var(--navy-800);">수석(67%)</b>과 <b style="color:var(--navy-800);">선임(56%)</b>에서 적극활용형 비율이 가장 높게 나타남</p>
+    </div>
+  </section>
+
+  <footer>
+    센터·총괄 퇴직연금(DC) 운용현황 &nbsp;|&nbsp; 인재성장팀
+  </footer>
+
+</div>
+</body>
+</html>
